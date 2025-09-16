@@ -1,0 +1,451 @@
+
+:root {
+    /* grass */
+    --grass1: forestgreen;
+    --grass2: greenyellow;
+
+    /* fire */
+    --fire1: darkred;
+    --fire2: salmon;
+
+    /* water */
+    --water1: midnightblue;
+    --water2: cornflowerblue;
+
+    /* electric */
+    --electric1: gold;
+    --electric2: yellow;
+
+    /* ground */
+    --ground1: brown;
+    --ground2: darksalmon;
+
+    /* rock */
+    --rock1: peru;
+    --rock2: burlywood;
+
+    /* flying */
+    --flying1: cadetblue;
+    --flying2: lightblue;
+
+    /* fighting */
+    --fighting1: maroon;
+    --fighting2: firebrick;
+
+    /* dark */
+    --dark1: black;
+    --dark2: darkslategray;
+    
+    /* pshycic */
+    --pshycic1: deeppink;
+    --pshycic2: pink;
+
+    /* ghost */
+    --ghost1: indigo;
+    --ghost2: mediumorchid;
+
+    /* normal */
+    --normal1: gray;
+    --normal2: aliceblue;
+
+    /* drgaon */
+    --dragon1: indigo;
+    --dragon2: crimson;
+
+    /* fairy */
+    --fairy1: darkcyan;
+    --fairy2: pink;
+    
+    /* poison */
+    --poison1: purple;
+    --poison2: violet;
+
+    /* steel */
+    --steel1: aliceblue;
+    --steel2: slategray;
+
+    /* bug */
+    --bug1: forestgreen;
+    --bug2: lightgreen;
+
+    /* ice */
+    --ice1: teal;
+    --ice2: lightskyblue;
+
+    /* background-color: ; */
+  }
+
+
+@font-face { 
+    font-family: 'MyCustomFont'; 
+    src: url('Silkscreen/slkscr.ttf') format('truetype');
+    font-weight: normal; 
+    font-style: normal; 
+} 
+
+body { 
+    font-family: 'MyCustomFont', sans-serif; 
+    background-color: lightgray;
+    margin: 0px;
+}
+
+footer {
+    padding: 30px;
+    background-color: black;
+    color: white;
+}
+
+h1 {
+    text-align: center;
+    font-size: 50px;
+}
+
+#loadingText {
+    font-size: 30px;
+    text-align: center;
+    padding: 8%;
+}
+
+.searchBar {
+    font-size: 32px;
+    display: block;
+    margin: 0px auto;
+    margin-bottom: 50px;
+}
+
+#tooltip {
+    text-align: center;
+    font-size: 20px;
+}
+
+button, input {
+    font-family: 'MyCustomFont', sans-serif; 
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(109, 109, 109);
+    padding: 5px;
+}
+
+nav .links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    /* border: 1px solid red; */
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    /* border: 1px solid red; */
+    padding: 20px 30px;
+    transition: all 0.5s;
+}
+
+nav a:hover {
+    background-color: black;
+}
+
+.logo > img {
+    width: 50px;
+}
+
+.pokemon-container {
+    padding: 5px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-content: flex-start;
+    flex-wrap: wrap;
+
+    /* border: 1px solid red; */
+    margin-bottom: 350px;
+}
+
+.pokemon-container > .card {
+    /* width: 100%; */
+    width: 188px;
+    height: 280px;
+    margin: 15px;
+    margin-bottom: 45px;
+
+    box-shadow:   -12px 0 0 0 black,
+                   12px 0 0 0 black,
+                   0 -12px 0 0 black,
+                   0 12px 0 0 black;
+}
+
+.pokemon-container > div > img {
+    /* border: 1px solid red; */
+    width: 180px;
+    height: 150px;
+    display: block;
+    margin: 0px auto;
+}
+
+.pokemon-container > div > button {
+    /* border: 1px solid red; */
+    padding-top: 5px;
+    padding-bottom: 5px;
+    width: 90%;
+    display: block;
+    margin: 0px auto;
+    font-size: larger;
+    background-color: white;
+
+    transition: all 0.5s;
+}
+
+.pokemon-container > div > button:hover {
+    background-color: black;
+    color:white;
+    cursor: pointer;
+}
+
+
+.pokemon-container > div > p {
+    /* border: 1px solid red; */
+    width: 160px;
+    height: 30px;
+    display: block;
+    margin: 0px auto;
+    font-size: larger;
+}
+
+
+/* validation */
+.login-form {
+    /* weird */
+
+    border: 3px solid black;
+    width: 500px;
+    height: 200px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin:auto;
+    margin-bottom: 500px;
+}
+
+.form-element {
+    /* weird */
+    width: 80%;
+    max-width: 400px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* justify-content: flex-start; */
+    padding: 10px;
+}
+
+.form-element > label{
+    font-size: 18px;
+}
+
+.form-element > input{
+    font-size: 24px;
+}
+
+.form-element > button {
+    /* border: 1px solid red; */
+    padding-top: 5px;
+    padding-bottom: 5px;
+    width: 40%;
+    display: block;
+    margin: 0px auto;
+    font-size: larger;
+    background-color: white;
+
+    transition: all 0.5s;
+}
+
+.form-element > button:hover {
+    background-color: black;
+    color:white;
+    cursor: pointer;
+}
+
+
+
+/* colors */
+
+/* grass */
+.pokemon-container > .grass {
+    background-color: var(--grass2);
+    box-shadow:   -12px 0 0 0 var(--grass1),
+                   12px 0 0 0 var(--grass1),
+                   0 -12px 0 0 var(--grass1),
+                   0 12px 0 0 var(--grass1);
+}
+
+/* fire */
+.pokemon-container > .fire {
+    background-color: var(--fire2);
+    box-shadow:   -12px 0 0 0 var(--fire1),
+                   12px 0 0 0 var(--fire1),
+                   0 -12px 0 0 var(--fire1),
+                   0 12px 0 0 var(--fire1);
+}
+
+/* water */
+.pokemon-container > .water {
+    background-color: var(--water2);
+    box-shadow:   -12px 0 0 0 var(--water1),
+                   12px 0 0 0 var(--water1),
+                   0 -12px 0 0 var(--water1),
+                   0 12px 0 0 var(--water1);
+}
+
+/* electric */
+.pokemon-container > .electric {
+    background-color: var(--electric2);
+    box-shadow:   -12px 0 0 0 var(--electric1),
+                   12px 0 0 0 var(--electric1),
+                   0 -12px 0 0 var(--electric1),
+                   0 12px 0 0 var(--electric1);
+}
+
+/* ground */
+.pokemon-container > .ground {
+    background-color: var(--ground2);
+    box-shadow:   -12px 0 0 0 var(--ground1),
+                   12px 0 0 0 var(--ground1),
+                   0 -12px 0 0 var(--ground1),
+                   0 12px 0 0 var(--ground1);
+}
+
+/* rock */
+.pokemon-container > .rock {
+    background-color: var(--rock2);
+    box-shadow:   -12px 0 0 0 var(--rock1),
+                   12px 0 0 0 var(--rock1),
+                   0 -12px 0 0 var(--rock1),
+                   0 12px 0 0 var(--rock1);
+}
+
+/* flying */
+.pokemon-container > .flying {
+    background-color: var(--flying2);
+    box-shadow:   -12px 0 0 0 var(--flying1),
+                   12px 0 0 0 var(--flying1),
+                   0 -12px 0 0 var(--flying1),
+                   0 12px 0 0 var(--flying1);
+}
+
+/* fighting */
+.pokemon-container > .fighting {
+    background-color: var(--fighting2);
+    box-shadow:   -12px 0 0 0 var(--fighting1),
+                   12px 0 0 0 var(--fighting1),
+                   0 -12px 0 0 var(--fighting1),
+                   0 12px 0 0 var(--fighting1);
+}
+
+/* dark */
+.pokemon-container > .dark {
+    background-color: var(--dark2);
+    box-shadow:   -12px 0 0 0 var(--dark1),
+                   12px 0 0 0 var(--dark1),
+                   0 -12px 0 0 var(--dark1),
+                   0 12px 0 0 var(--dark1);
+}
+
+/* pshycic */
+.pokemon-container > .psychic {
+    background-color: var(--pshycic2);
+    box-shadow:   -12px 0 0 0 var(--pshycic1),
+                   12px 0 0 0 var(--pshycic1),
+                   0 -12px 0 0 var(--pshycic1),
+                   0 12px 0 0 var(--pshycic1);
+}
+
+/* ghost */
+.pokemon-container > .ghost {
+    background-color: var(--ghost2);
+    box-shadow:   -12px 0 0 0 var(--ghost1),
+                   12px 0 0 0 var(--ghost1),
+                   0 -12px 0 0 var(--ghost1),
+                   0 12px 0 0 var(--ghost1);
+}
+
+/* normal */
+.pokemon-container > .normal {
+    background-color: var(--normal2);
+    box-shadow:   -12px 0 0 0 var(--normal1),
+                   12px 0 0 0 var(--normal1),
+                   0 -12px 0 0 var(--normal1),
+                   0 12px 0 0 var(--normal1);
+}
+
+/* dragon1 */
+.pokemon-container > .dragon {
+    background-color: var(--dragon2);
+    box-shadow:   -12px 0 0 0 var(--dragon1),
+                   12px 0 0 0 var(--dragon1),
+                   0 -12px 0 0 var(--dragon1),
+                   0 12px 0 0 var(--dragon1);
+}
+
+/* fairy */
+.pokemon-container > .fairy {
+    background-color: var(--fairy2);
+    box-shadow:   -12px 0 0 0 var(--fairy1),
+                   12px 0 0 0 var(--fairy1),
+                   0 -12px 0 0 var(--fairy1),
+                   0 12px 0 0 var(--fairy1);
+}
+
+/* poison */
+.pokemon-container > .poison {
+    background-color: var(--poison2);
+    box-shadow:   -12px 0 0 0 var(--poison1),
+                   12px 0 0 0 var(--poison1),
+                   0 -12px 0 0 var(--poison1),
+                   0 12px 0 0 var(--poison1);
+}
+
+/* steel */
+.pokemon-container > .steel {
+    background-color: var(--steel2);
+    box-shadow:   -12px 0 0 0 var(--steel1),
+                   12px 0 0 0 var(--steel1),
+                   0 -12px 0 0 var(--steel1),
+                   0 12px 0 0 var(--steel1);
+}
+
+/* bug */
+.pokemon-container > .bug {
+    background-color: var(--bug2);
+    box-shadow:   -12px 0 0 0 var(--bug1),
+                   12px 0 0 0 var(--bug1),
+                   0 -12px 0 0 var(--bug1),
+                   0 12px 0 0 var(--bug1);
+}
+
+/* ice */
+.pokemon-container > .ice {
+    background-color: var(--ice2);
+    box-shadow:   -12px 0 0 0 var(--ice1),
+                   12px 0 0 0 var(--ice1),
+                   0 -12px 0 0 var(--ice1),
+                   0 12px 0 0 var(--ice1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
