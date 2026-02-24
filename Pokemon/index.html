@@ -6,6 +6,7 @@
     <script src='script.js'></script>
     <link rel="stylesheet" href="style.css">
 </head>
+<div class="toast" id="toast"></div>
 <body>
 
     <nav class="menu">
@@ -20,7 +21,13 @@
     <h1>Pokemon Team Builder</h1>
 
     <!-- <input type="search" id="searchBar" class="searchBar" placeholder="Search Pokemon..."> -->
-
+    <div class="gen-selector">
+        <button class="gen-btn active" data-gen="1">Gen I</button>
+        <button class="gen-btn" data-gen="2">Gen II</button>
+        <button class="gen-btn" data-gen="3">Gen III</button>
+        <button class="gen-btn" data-gen="4">Gen IV</button>
+        <button class="gen-btn" data-gen="5">Gen V</button>
+    </div>
 
     <!-- This section will include div elements for each existing pokemon
      the ones provided here are merely samples

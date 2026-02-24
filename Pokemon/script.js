@@ -1,5 +1,13 @@
 var loginData = {};
 var pokemonIds = [];
+const genRanges = {
+    1: { start: 1,   end: 151  },
+    2: { start: 152, end: 251  },
+    3: { start: 252, end: 386  },
+    4: { start: 387, end: 493  },
+    5: { start: 494, end: 649  },
+};
+let currentGen = 1;
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -36,6 +44,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    //gen selector
+    $(document).on('click', '.gen-btn', function() {
+        $('.gen-btn').removeClass('active');
+        $(this).addClass('active');
+        currentGen = parseInt($(this).data('gen'));
+        main.innerHTML = "<p id='loadingText'>Loading...</p>";
+        showAllPokemon(currentGen);
+    });
+
     // console.log(isLoggedIn());
     // if (isLoggedIn()) {
     //     $('#tooltip').hide();
@@ -47,27 +64,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ====== FUNCTIONS ======
-    const showAllPokemon = async () => {
+    const showAllPokemon = async (gen = 1) => {
         try {
-            // const response = await fetch(API_URL);
-            // const data = await response.json();
-            
-            //main.innerHTML = "";
+            const { start, end } = genRanges[gen];
+            loadingText && (loadingText.style.display = "block");
 
             const pokemonContainer = document.createElement("div");
             pokemonContainer.classList.add("pokemon-container");
             
-            for (let i = 1; i < maxPokemon; i++) {
+            for (let i = start; i < end; i++) {
                 const pokemonResponse = await fetch(API_URL + i);
                 const pokemonDetails = await pokemonResponse.json();
                 
                 const name = pokemonDetails.forms[0].name;
                 const icon = pokemonDetails.sprites.front_default;
-                const type = pokemonDetails.types[0].type.name;
-                // console.log(name);
-                // console.log(icon);
-                // console.log(type);
-                
+                const type = pokemonDetails.types[0].type.name;       
 
                 const pokemonElement = document.createElement("div");
                 pokemonElement.classList.add("card", type);
@@ -81,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
                 pokemonContainer.appendChild(pokemonElement);
                 //event listerner for adding to team
-                pokemonElement.querySelector('.add-button').addEventListener('click', () => addPokemonToTeam(i));
+                pokemonElement.querySelector('.add-button').addEventListener('click', () => addPokemonToTeam(i,name));
             }
         main.innerHTML = ""; //reset loading text
         main.appendChild(pokemonContainer);
@@ -95,6 +106,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const showTeamPokemon = async () => {
         try {
+            if (pokemonIds.length === 0) {
+                team.innerHTML = "<p id='loadingText'>Your team is empty!</p>";
+                return;
+            }
 
             const pokemonContainer = document.createElement("div");
             pokemonContainer.classList.add("pokemon-container");
@@ -132,21 +147,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    function showToast(name) {
+        const toast = document.getElementById('toast');
+        toast.textContent = `${name} added to team!`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
 
-
-    function addPokemonToTeam(id) {
-        if (isLoggedIn()) {
-            if (pokemonIds.length < 6) {
-                pokemonIds.push(id);
-                updateCookie();
-            } else {
-                alert("Your team is full!");
-            }
-            console.log(pokemonIds);
+    function addPokemonToTeam(id,name) {
+        if (pokemonIds.length < 6) {
+            pokemonIds.push(id);
+            updateCookie();
+            showToast(name);
         } else {
-            alert("Login if you wish to save your team!");
+            alert("Your team is full!");
         }
-        
+        console.log(pokemonIds);
     }
 
     function removePokemonFromTeam(id) {
@@ -177,23 +193,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-
+    // ==== COOKIES ======
+    //LOCAL STORAGE
     function updateCookie() {
         var data = {
-            "loginData" : loginData,
-            "pokemonIds" : pokemonIds
-        }
-        console.log(data);
-        document.cookie = JSON.stringify(data);
+            "loginData": loginData,
+            "pokemonIds": pokemonIds
+        };
+        localStorage.setItem('teamData', JSON.stringify(data));
     }
 
     function getCookie() {
-        if (document.cookie) {
-            var tempData = JSON.parse(document.cookie);
+        var stored = localStorage.getItem('teamData');
+        if (stored) {
+            var tempData = JSON.parse(stored);
             loginData = tempData.loginData;
             pokemonIds = tempData.pokemonIds;
         }
     }
+
+    // //COOKIES
+    // function updateCookie() {
+    //     var data = {
+    //         "loginData" : loginData,
+    //         "pokemonIds" : pokemonIds
+    //     }
+    //     console.log(data);
+    //     document.cookie = "teamData=" + encodeURIComponent(JSON.stringify(data)) + "; path=/";
+    // }
+    // function getCookie() {
+    //     if (document.cookie) {
+    //         var cookies = document.cookie.split(';');
+    //         for (var i = 0; i < cookies.length; i++) {
+    //             var c = cookies[i].trim();
+    //             //find part that starts with json obj
+    //             var val = c.includes('=') ? c.substring(c.indexOf('=') + 1) : c;
+    //             try {
+    //                 var tempData = JSON.parse(decodeURIComponent(val));
+    //                 if (tempData.loginData !== undefined && tempData.pokemonIds !== undefined) {
+    //                     loginData = tempData.loginData;
+    //                     pokemonIds = tempData.pokemonIds;
+    //                     return;
+    //                 }
+    //             } catch(e) {}
+    //         }
+    //     }
+    // }
 
 
 
@@ -213,9 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
         showTeamPokemon();
     }
 
-    // if (loginForm) {
-
-    // }
 
 
 
